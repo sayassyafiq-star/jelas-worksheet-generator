@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme {
+  --color-stone-50: #fafaf9;
+  --color-stone-100: #f5f5f4;
+  --color-stone-200: #e7e5e4;
+  --color-stone-300: #d6d3d1;
+  --color-stone-400: #a8a29e;
+  --color-stone-500: #78716c;
+  --color-stone-600: #57534e;
+  --color-stone-700: #44403c;
+  --color-stone-800: #292524;
+  --color-stone-900: #1c1917;
+  --color-stone-950: #0c0a09;
+  --color-amber-100: #fef3c7;
+  --color-amber-900: #78350f;
+  --color-emerald-500: #10b981;
+  --color-emerald-600: #059669;
+  --color-emerald-700: #047857;
+}
+
+@layer base {
+  :root {
+    --font-century: "Century Gothic", "CenturyGothic", "AppleGothic", "Tw Cen MT", "Questrial", "Montserrat", sans-serif;
+  }
+
+  body {
+    font-family: var(--font-century);
+    color: #1c1917; /* stone-900 */
+    background-color: #fafaf9; /* stone-50 */
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Font family helpers */
+.font-century {
+  font-family: "Century Gothic", "CenturyGothic", "AppleGothic", "Tw Cen MT", "Questrial", "Montserrat", sans-serif;
+}
+
+/* Handwriting guide lines for primary school */
+.handwriting-line {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 28px,
+    #94a3b8 29px,
+    #94a3b8 30px,
+    transparent 31px,
+    transparent 58px,
+    #cbd5e1 59px,
+    #cbd5e1 60px
+  );
+}
+
+/* Print Specific Rules */
+@media print {
+  *, *::before, *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 0mm !important;
+  }
+
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 12pt;
+    width: 210mm !important;
+    height: 297mm !important;
+    overflow: visible !important;
+  }
+
+  #root,
+  main,
+  .worksheet-preview-container {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    display: block !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+
+  /* Hide all UI elements when printing */
+  .no-print,
+  nav,
+  header,
+  aside,
+  .print-hide {
+    display: none !important;
+  }
+
+  /* Reset zoom wrappers and screen-only preview styles */
+  .worksheet-zoom-wrapper {
+    transform: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    display: block !important;
+    background: #ffffff !important;
+  }
+
+  /* Force worksheet to exact printable dimensions with intact flexbox structure */
+  .printable-worksheet,
+  #a4-printable-document {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    max-height: 297mm !important;
+    margin: 0 auto !important;
+    padding: 14mm 16mm !important;
+    box-sizing: border-box !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    page-break-after: avoid !important;
+    page-break-before: avoid !important;
+    page-break-inside: avoid !important;
+    box-shadow: none !important;
+    border: none !important;
+    overflow: hidden !important;
+  }
+}
+
+/* Screen Preview Styling for A4 Sheet */
+.a4-sheet-preview {
+  width: 210mm;
+  min-height: 297mm;
+  max-width: 100%;
+  aspect-ratio: 210 / 297;
+  box-sizing: border-box;
+}
+
+/* Subtle Geometric dot pattern */
+.bg-geometric-dots {
+  background-image: radial-gradient(#d6d3d1 1px, transparent 1px);
+  background-size: 20px 20px;
+}
